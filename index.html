@@ -1,1 +1,406 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="./favicon.png"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Portfolio created using Portosaurus"/><link rel="apple-touch-icon" href="./favicon.png"/><link rel="manifest" href="./manifest.json"/><title>Jack McKechnie</title><link href="./static/css/2.2c0f828a.chunk.css" rel="stylesheet"><link href="./static/css/main.326e375d.chunk.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script>!function(e){function r(r){for(var n,l,f=r[0],i=r[1],p=r[2],c=0,s=[];c<f.length;c++)l=f[c],Object.prototype.hasOwnProperty.call(o,l)&&o[l]&&s.push(o[l][0]),o[l]=0;for(n in i)Object.prototype.hasOwnProperty.call(i,n)&&(e[n]=i[n]);for(a&&a(r);s.length;)s.shift()();return u.push.apply(u,p||[]),t()}function t(){for(var e,r=0;r<u.length;r++){for(var t=u[r],n=!0,f=1;f<t.length;f++){var i=t[f];0!==o[i]&&(n=!1)}n&&(u.splice(r--,1),e=l(l.s=t[0]))}return e}var n={},o={1:0},u=[];function l(r){if(n[r])return n[r].exports;var t=n[r]={i:r,l:!1,exports:{}};return e[r].call(t.exports,t,t.exports,l),t.l=!0,t.exports}l.m=e,l.c=n,l.d=function(e,r,t){l.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:t})},l.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},l.t=function(e,r){if(1&r&&(e=l(e)),8&r)return e;if(4&r&&"object"==typeof e&&e&&e.__esModule)return e;var t=Object.create(null);if(l.r(t),Object.defineProperty(t,"default",{enumerable:!0,value:e}),2&r&&"string"!=typeof e)for(var n in e)l.d(t,n,function(r){return e[r]}.bind(null,n));return t},l.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return l.d(r,"a",r),r},l.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},l.p="./";var f=this.webpackJsonpportfolio=this.webpackJsonpportfolio||[],i=f.push.bind(f);f.push=r,f=f.slice();for(var p=0;p<f.length;p++)r(f[p]);var a=i;t()}([])</script><script src="./static/js/2.9ff518b7.chunk.js"></script><script src="./static/js/main.b7316b47.chunk.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack McKechnie</title>
+<meta name="description" content="Jack McKechnie, PhD student in the Information Retrieval Group at the University of Glasgow, researching sensitivity-aware search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --ink: #1b1e24;
+    --soft: #434852;
+    --muted: #767c87;
+    --rule: #e0e4eb;
+    --accent: #2b55b8;
+    --accent-soft: #e6ecf9;
+    --sigir: #4f46c8; --sigir-bg: #ecebfc;
+    --ecir:  #0e8074; --ecir-bg:  #e0f3f0;
+    --cikm:  #c4561c; --cikm-bg:  #fbeae0;
+    --ws:    #9a6a00; --ws-bg:    #f8efd9;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171b; --surface: #1c1f24; --ink: #eceef2; --soft: #c5c9d1; --muted: #8b919c;
+      --rule: #2c3038; --accent: #8fb2f2; --accent-soft: #1d2740;
+      --sigir: #a9a3f5; --sigir-bg: #25233f;
+      --ecir:  #6fd1c4; --ecir-bg:  #16302c;
+      --cikm:  #f2a477; --cikm-bg:  #3a2418;
+      --ws:    #e6c36b; --ws-bg:    #352c15;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-size: 18px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  ::selection { background: var(--accent-soft); }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  nav::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: linear-gradient(90deg, var(--sigir), var(--ecir), var(--cikm));
+    opacity: .85;
+  }
+  nav .inner {
+    max-width: 920px; margin: 0 auto; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--sans); font-size: 0.82rem;
+  }
+  nav .brand { color: var(--ink); font-weight: 600; letter-spacing: 0.01em; }
+  nav .brand:hover { text-decoration: none; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 0 28px 64px; }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 168px 1fr; gap: 40px; align-items: center;
+    padding: 72px 0 56px; border-bottom: 1px solid var(--rule);
+  }
+  .photo {
+    width: 168px; height: 168px; border-radius: 50%; object-fit: cover; display: block;
+    border: 4px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--rule), 0 10px 30px -12px rgba(27, 30, 36, .35);
+  }
+  .hero h1 {
+    font-weight: 400; font-size: 3.1rem; line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em;
+  }
+  .hero h1 sup { font-size: 0.5em; vertical-align: 0.85em; margin-right: 0.02em; color: var(--accent); }
+  .hero .role { font-size: 1.1rem; color: var(--soft); margin: 0 0 24px; max-width: 34em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .tags li {
+    font-family: var(--sans); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.02em;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .tags li.t1 { color: var(--sigir); background: var(--sigir-bg); }
+  .tags li.t2 { color: var(--ecir);  background: var(--ecir-bg); }
+  .tags li.t3 { color: var(--cikm);  background: var(--cikm-bg); }
+  .tags li.t4 { color: var(--ws);    background: var(--ws-bg); }
+  .tags li.t5 { color: var(--accent); background: var(--accent-soft); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .links a {
+    display: inline-block; font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+    color: var(--ink); border: 1px solid var(--rule); background: var(--surface);
+    padding: 7px 14px; border-radius: 8px; transition: border-color .15s, color .15s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .links a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .links a.primary:hover { filter: brightness(1.1); color: #fff; }
+
+  /* Sections */
+  section {
+    display: grid; grid-template-columns: 170px 1fr; gap: 0 40px;
+    padding: 52px 0; border-bottom: 1px solid var(--rule);
+  }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0;
+  }
+  h2::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: 1px;
+  }
+  #publications h2::before { background: var(--sigir); }
+  #education h2::before    { background: var(--ecir); }
+  #experience h2::before   { background: var(--cikm); }
+  #service h2::before      { background: var(--ws); }
+  .body > p { margin: 0 0 16px; color: var(--ink); }
+  .body > p:first-child { color: var(--ink); font-size: 1.12rem; }
+  .body > p:last-child { margin-bottom: 0; }
+
+  /* Publications */
+  .year {
+    font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.06em; margin: 34px 0 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .year::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .body > .year:first-child { margin-top: 4px; }
+  .pub {
+    --c: var(--muted); --cb: var(--rule);
+    margin: 0 0 22px; padding-left: 16px; border-left: 2px solid transparent; transition: border-color .2s;
+  }
+  .pub.sigir { --c: var(--sigir); --cb: var(--sigir-bg); }
+  .pub.ecir  { --c: var(--ecir);  --cb: var(--ecir-bg); }
+  .pub.cikm  { --c: var(--cikm);  --cb: var(--cikm-bg); }
+  .pub.ws    { --c: var(--ws);    --cb: var(--ws-bg); }
+  .pub:hover { border-left-color: var(--c); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+  .badge {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    color: var(--c); background: var(--cb);
+  }
+  .badge.soon { background: var(--c); color: var(--surface); }
+  .pub .title { display: block; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+  .pub .authors { display: block; font-size: 0.95rem; color: var(--soft); margin-top: 3px; }
+  .pub .authors .me { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .pub .meta { display: block; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+  .plinks { display: flex; gap: 6px; margin-top: 8px; }
+  .plinks a {
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+    color: var(--soft); border: 1px solid var(--rule); background: var(--surface);
+    padding: 2px 9px; border-radius: 5px;
+  }
+  .plinks a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+  /* Timeline entries */
+  .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; margin: 0 0 26px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry .what { font-weight: 600; }
+  .entry .where { grid-column: 1; color: var(--soft); font-size: 0.97rem; }
+  .entry .when {
+    grid-column: 2; grid-row: 1; font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+    color: var(--accent); white-space: nowrap; padding-top: 4px;
+  }
+  .entry ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 1.1em; font-size: 0.95rem; color: var(--muted); }
+  .entry ul li { margin-bottom: 3px; }
+
+  footer {
+    max-width: 920px; margin: 0 auto; padding: 28px; border-top: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 0.76rem; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding: 48px 0 40px; }
+    .photo { width: 128px; height: 128px; }
+    .hero h1 { font-size: 2.5rem; }
+    section { grid-template-columns: 1fr; padding: 44px 0; }
+    h2 { margin: 0 0 20px; }
+    .entry { grid-template-columns: 1fr; }
+    .entry .when { grid-column: 1; grid-row: auto; padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="#">Jack McKechnie</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <img class="photo" src="images/profile.jpg" alt="Photo of Jack McKechnie">
+  <div>
+    <h1>Jack McKechnie</h1>
+    <p class="role">Final year PhD student in the Information Retrieval Group at the University of Glasgow, researching the protection of sensitive documents in search engines.</p>
+    <ul class="links">
+      <li><a class="primary" href="mailto:j.mckechnie.1@research.gla.ac.uk">Email</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=Xg7PCvkAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/jackmckechnie/">LinkedIn</a></li>
+      <li><a href="https://github.com/JackMcKechnie">GitHub</a></li>
+      <li><a href="https://www.gla.ac.uk/pgrs/jackmckechnie/">University Profile</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="body">
+    <p>I am a final year PhD student in the Information Retrieval Group at the University of Glasgow, where I work with Graham McDonald and Craig Macdonald. My research is on <em>Sensitivity-Aware Search</em> (SAS).</p>
+    <p>Many collections of documents, such as email archives or government records, contain valuable information that is intertwined with sensitive information, e.g., personal information, that should not be revealed. Traditionally, such collections must be manually reviewed before they can be made available. However, manual review is time-consuming and expensive, and as a result, many of these collections remain inaccessible. To this end, I develop retrieval models, loss functions, and test collections that allow users to safely search among collections that potentially contain sensitive information, working towards sensitivity-aware retrieval models that remove the need for manual sensitivity review.</p>
+    <p>From June to September 2026, I was a Research Scientist Intern at Spotify in London, where I investigated efficient and effective document expansion. Previously, I was a Project Assistant at the University of Glasgow, where I investigated the generation of a test collection for sensitivity-aware search.</p>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="body">
+
+    <div class="year">2027</div>
+    <div class="pub ecir">
+      <div class="badges"><span class="badge">ECIR 2027</span></div>
+      <span class="title">Dynamic Margin-Aware Learning in Bi-Objective Reranking</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Andrew Parry, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Southampton, United Kingdom</span>
+    </div>
+    <div class="pub ecir">
+      <div class="badges"><span class="badge">ECIR 2027</span></div>
+      <span class="title">Document Priors for Efficient and Effective Document Expansion</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Edoardo D&rsquo;Amico, Francesco Tonolini, Andreas Damianou</span>
+      <span class="meta">Southampton, United Kingdom</span>
+    </div>
+
+    <div class="year">2026</div>
+    <div class="pub sigir">
+      <div class="badges"><span class="badge">SIGIR 2026</span></div>
+      <span class="title">A Sensitivity-Aware Test Collection for Search Among Personal Information</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Melbourne, Australia</span>
+      <div class="plinks"><a href="https://doi.org/10.1145/3805712.3808619">DOI</a><a href="https://arxiv.org/abs/2606.27559">arXiv</a></div>
+    </div>
+    <div class="pub cikm">
+      <div class="badges"><span class="badge">CIKM 2026</span></div>
+      <span class="title">Cost-Sensitive Listwise Optimisation for Sensitivity-Aware Search</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Rome, Italy</span>
+      <div class="plinks"><a href="https://doi.org/10.1145/3799682.3840030">DOI</a></div>
+    </div>
+    <div class="pub ws">
+      <div class="badges"><span class="badge">AI&amp;OG @ ICAIL 2026</span></div>
+      <span class="title">Perspectives on Cascading Pipelines for Sensitivity-Aware Search</span>
+      <span class="authors"><span class="me">Jack McKechnie</span></span>
+      <span class="meta">Singapore</span>
+      <div class="plinks"><a href="https://ceur-ws.org/Vol-4360/paper10.pdf">PDF</a></div>
+    </div>
+
+    <div class="year">2025</div>
+    <div class="pub sigir">
+      <div class="badges"><span class="badge">SIGIR 2025</span></div>
+      <span class="title">Measuring Hypothesis Testing Errors in the Evaluation of Retrieval Systems</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Padua, Italy</span>
+      <div class="plinks"><a href="https://doi.org/10.1145/3726302.3730229">DOI</a><a href="https://arxiv.org/abs/2507.07924">arXiv</a></div>
+    </div>
+    <div class="pub ecir">
+      <div class="badges"><span class="badge">ECIR 2025</span></div>
+      <span class="title">Context Example Selection for LLM Generated Relevance Assessments</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Lucca, Italy</span>
+      <div class="plinks"><a href="https://doi.org/10.1007/978-3-031-88708-6_19">DOI</a></div>
+    </div>
+
+    <div class="year">2024</div>
+    <div class="pub sigir">
+      <div class="badges"><span class="badge">SIGIR 2024</span></div>
+      <span class="title">Bi-Objective Negative Sampling for Sensitivity-Aware Search</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald, Craig Macdonald</span>
+      <span class="meta">Washington, D.C., United States</span>
+      <div class="plinks"><a href="https://doi.org/10.1145/3626772.3657895">DOI</a></div>
+    </div>
+    <div class="pub ecir">
+      <div class="badges"><span class="badge">ECIR 2024</span></div>
+      <span class="title">Cascading Ranking Pipelines for Sensitivity-Aware Search</span>
+      <span class="authors"><span class="me">Jack McKechnie</span></span>
+      <span class="meta">Glasgow, United Kingdom</span>
+      <div class="plinks"><a href="https://doi.org/10.1007/978-3-031-56069-9_41">DOI</a></div>
+    </div>
+    <div class="pub">
+      <div class="badges"><span class="badge">arXiv</span></div>
+      <span class="title">SARA: A Collection of Sensitivity-Aware Relevance Assessments</span>
+      <span class="authors"><span class="me">Jack McKechnie</span>, Graham McDonald</span>
+      <span class="meta">Online</span>
+      <div class="plinks"><a href="https://arxiv.org/abs/2401.05144">arXiv</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="body">
+    <div class="entry">
+      <span class="what">PhD, Information Retrieval</span>
+      <span class="when">2023 – Present</span>
+      <span class="where">University of Glasgow</span>
+      <ul>
+        <li>Thesis: <em>Cascading Ranking Pipelines for Sensitivity-Aware Search</em>.</li>
+        <li>Full scholarship funded by the Engineering and Physical Sciences Research Council (EPSRC), UK.</li>
+        <li>Working towards removing the need for manual sensitivity review of documents via the development of <em>search and protect</em> engines.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="what">MA, Computing Science and French</span>
+      <span class="when">2017 – 2022</span>
+      <span class="where">University of Glasgow</span>
+      <ul>
+        <li>Honours of the First Class, Awarded with Distinction in Spoken French (GPA 18.9/22).</li>
+        <li>Dissertation: <em>Leveraging Language Formality for Sensitivity Classification</em>. Deploying NLP techniques to improve the classification of UK government documents for Freedom of Information Act (2000) sensitivities.</li>
+        <li>Recipient of the James Brown Travelling Bursary, awarded on the recommendation of the Head of Subject to students of French.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="body">
+    <div class="entry">
+      <span class="what">Research Scientist Intern</span>
+      <span class="when">Jun – Sep 2026</span>
+      <span class="where">Spotify, London</span>
+      <ul>
+        <li>Investigated the use of query-independent document priors to improve indexing efficiency and retrieval effectiveness when deploying document expansion in retrieval systems. Published our work at ECIR 2027 in the paper titled &lsquo;Document Priors for Efficient and Effective Document Expansion&rsquo;.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="what">Project Assistant</span>
+      <span class="when">May – Aug 2022</span>
+      <span class="where">University of Glasgow</span>
+      <ul>
+        <li>Worked on a project investigating the generation of a test collection for sensitivity-aware search with Dr Graham McDonald.</li>
+        <li>Contributed to the formulation and submission of research publications and research proposals, as well as helping to manage and direct the project.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <span class="what">English Language Assistant</span>
+      <span class="when">Aug 2019 – Apr 2020</span>
+      <span class="where">Ministère de l&rsquo;Éducation Nationale</span>
+      <ul>
+        <li>Taught secondary school pupils at Lycée Madame de Staël, Saint-Julien-en-Genevois, France.</li>
+        <li>Responsible for lesson planning, class management, and facilitating practice exams for the English language baccalauréat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <h2>Service</h2>
+  <div class="body">
+    <div class="entry">
+      <span class="what">Organiser, University of Glasgow IR Seminar Series</span>
+      <ul><li>Organising weekly seminars with leading speakers from academia and industry.</li></ul>
+    </div>
+    <div class="entry">
+      <span class="what">Reviewer</span>
+      <ul><li>Reviewer for SIGIR, ECIR, WWW, and *ACL conferences.</li></ul>
+    </div>
+    <div class="entry">
+      <span class="what">Conference Volunteer</span>
+      <ul><li>Volunteer at SIGIR 2026 and ECIR 2024, managing social media accounts and administration tasks.</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>&copy; 2026 Jack McKechnie</span>
+  <span>Last updated December 2026</span>
+</footer>
+
+</body>
+</html>
